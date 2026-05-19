@@ -51,6 +51,7 @@ export class ListEvidencesComponent implements OnInit {
         console.log("Failed");
       }
     })
+    this.flaskService.refreshEndpointData();
   }
 
   selectEvidence(evidence: any) {
@@ -97,6 +98,7 @@ export class ListEvidencesComponent implements OnInit {
           if (result['success']) {
             this.endpoint.shouldCombine = this.listCombineEvidences
             this.toastr.success(result['message'], '');
+            this.flaskService.refreshEndpointData();
             this.flaskService.updateCombinationPlot();
             var nextStep = document.getElementsByTagName("mat-step-header")[3] as HTMLElement
             nextStep.click();

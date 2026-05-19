@@ -95,6 +95,15 @@ export class FlaskService {
         this.updateEvidenceList.next('')
   }
 
+  refreshEndpointData(){
+    if(!this.endpoint.name) return;
+    this.getEndpoint(this.endpoint.name).subscribe((result:any) => {
+      if(result['success']){
+        this.endpoint.decisions = result['data']['decisions']
+      }
+    })
+  }
+
   callDecisionInput(data:any){
     const url: string = environment.baseUrl + "call_decision_input/"+this.endpoint.name
     return this.http.post(url, data, {
