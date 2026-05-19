@@ -89,8 +89,6 @@ Add evidence</button>
     </ng-container>
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
         <tr mat-row   *matRowDef="let row; columns: displayedColumns;"></tr>
-        <tr><button>Delete</button>
-        </tr>
       </table>
     </div>
       <button [hidden]="this.listEvidences.length <= 0" [disabled]="this.listCombineEvidences.length <= 1" mat-flat-button (click)="runCombine()">
