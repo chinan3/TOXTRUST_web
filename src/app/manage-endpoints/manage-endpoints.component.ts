@@ -102,7 +102,7 @@ export class ManageEndpointsComponent implements OnInit, AfterViewInit {
           this.mapSettingData(result["data"]['options'])
           this.endpoint.decisions = result['data']['decisions']
           this.mapOptionsData(result['data']['options'])
-          this.endpoint.probabilities = result.data?.results[this.endpoint.name]['probabilities']
+          this.endpoint.probabilities = result.data?.results?.[this.endpoint.name]?.['probabilities']
           this.mapEndpointData(result["data"]["endpoint"]);
           this.mapShouldCombine(result["data"]['options']['combination']['shouldCombine'])
         }

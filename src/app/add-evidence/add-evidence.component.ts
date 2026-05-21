@@ -12,6 +12,7 @@ import {
   MatDialogActions,
   MatDialogClose,
   MatDialogContent,
+  MatDialogRef,
   MatDialogTitle,
 } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
@@ -30,7 +31,7 @@ import { ListEvidencesComponent } from '../list-evidences/list-evidences.compone
 export class AddEvidenceComponent implements OnInit {
   @ViewChild('form', { static: false }) form: NgForm | any;
   data:any = {}
-  constructor(private flaskService:FlaskService,private endpoint:Endpoint,private toastr:ToastrService)  {
+  constructor(private flaskService:FlaskService,private endpoint:Endpoint,private toastr:ToastrService,private dialogRef:MatDialogRef<AddEvidenceComponent>)  {
 
   }
 
@@ -83,7 +84,7 @@ ngOnInit(): void {
       if(result['success']){
         this.flaskService.UpdateEvidenceList();
         this.toastr.success(result['message'],'')
-
+        this.dialogRef.close();
       }else{
         this.toastr.error(result['message'],'')
       }

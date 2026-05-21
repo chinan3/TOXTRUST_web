@@ -1,16 +1,25 @@
 /* You can add global styles to this file, and also import other style files */
 body{
     .mat-mdc-tooltip-surface {
-        width: auto !important; 
-        height: auto !important;  
-        max-width: 300px !important; 
+        width: auto !important;
+        height: auto !important;
+        max-width: 300px !important;
         padding: 10px;
-        font-size: 14px !important; 
+        font-size: 14px !important;
       }
   }
 html, body { height: 100%;
     background: linear-gradient(to bottom, #EE7ABE, #5C5FF2) !important;
 }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.mat-step-header:hover,
+.mat-step-header.cdk-focused,
+.mat-step-header.cdk-keyboard-focused,
+.mat-step-header.cdk-program-focused,
+.mat-step-header.cdk-mouse-focused {
+  background-color: transparent !important;
+}
+
 @import "../node_modules/ngx-toastr/toastr.css"
 
