@@ -29,8 +29,9 @@ onSubmit(name:string){
   console.log("new project")
   console.log(name)
   this.flaskService.createEndpoint(name).subscribe(result => {
+    this.endpoint.resetForNewProject();
     this.endpoint.name = name;
-   
+
     this.flaskService.getListEndpoints().subscribe(result => {
       this.endpoint.listEndpoints = result;
     })

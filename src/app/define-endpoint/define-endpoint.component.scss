@@ -1,7 +1,9 @@
 .example-form {
   margin-top: 5px;
-    height: 100vh;
-  }
+  max-height: 55vh;
+  overflow-y: auto;
+  padding-right: 8px;
+}
   
   .example-full-width {
    width: 505px;

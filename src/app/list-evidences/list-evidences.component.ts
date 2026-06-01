@@ -100,8 +100,10 @@ export class ListEvidencesComponent implements OnInit {
             this.toastr.success(result['message'], '');
             this.flaskService.refreshEndpointData();
             this.flaskService.updateCombinationPlot();
-            var nextStep = document.getElementsByTagName("mat-step-header")[3] as HTMLElement
-            nextStep.click();
+            setTimeout(() => {
+              const nextStep = document.getElementsByTagName("mat-step-header")[3] as HTMLElement | undefined;
+              nextStep?.click();
+            }, 0);
           } else {
             this.toastr.error(result['message'], '');
           }
