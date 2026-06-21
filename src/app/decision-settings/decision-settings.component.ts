@@ -42,8 +42,10 @@ export class DecisionSettingsComponent {
     this.flaskService.callDecisionInput(DecisionForm).subscribe((result:any)=>{
       if(result['success']){
         this.toastr.success(result['message'],'')
-          var nextStep = document.getElementsByTagName("mat-step-header")[2] as HTMLElement
-         nextStep.click();
+        setTimeout(() => {
+          const nextStep = document.getElementsByTagName("mat-step-header")[2] as HTMLElement | undefined;
+          nextStep?.click();
+        }, 0);
       }else {
         this.toastr.error(result['message'],'')
       }

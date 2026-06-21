@@ -24,8 +24,10 @@ export class DefineEndpointComponent {
       (result: any) => {
         if (result["success"]) {
           this.toastr.success(result["message"], '');
-         var nextStep = document.getElementsByTagName("mat-step-header")[1] as HTMLElement
-         nextStep.click();
+          setTimeout(() => {
+            const nextStep = document.getElementsByTagName("mat-step-header")[1] as HTMLElement | undefined;
+            nextStep?.click();
+          }, 0);
         } else {
           this.toastr.error(result["message"], '');
         }
